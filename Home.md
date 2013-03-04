@@ -4,4 +4,4 @@
 
 Не будем терять время и перейдём сразу к описанию [Основной концепции](https://github.com/vladyud/balanceby/wiki/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D1%8F).
 
-Если же вы здесь не в первый раз, то [чувствуйте себя как дома](https://github.com/vladyud/balanceby/wiki/_pages) =)
+Если же вы здесь не в первый раз, то чувствуйте себя [как дома](https://github.com/vladyud/balanceby/wiki/_pages) =)
