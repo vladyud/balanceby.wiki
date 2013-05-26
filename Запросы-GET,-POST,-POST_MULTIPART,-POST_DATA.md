@@ -26,7 +26,7 @@
 Для любого запроса может быть добавлен заголовок <header>
 
 ## POST_MULTIPART
-Multipart POST-запросы:
+Multipart POST-запросы (http://ru.wikipedia.org/wiki/Multipart/form-data):
 
         <request type="POST_MULTIPART" url="${provider.url}/work.html" required="true" onError="exception.unavailable">
             <param name="sid3" value="${var.sid3}"/>
