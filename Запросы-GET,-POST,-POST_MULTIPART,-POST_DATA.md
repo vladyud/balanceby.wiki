@@ -39,7 +39,7 @@ Multipart POST-запросы:
 ## POST_DATA
 Используются для передачи произвольных данных через POST-запросы (без параметров).
 Необходимы для SOAP (http+xml).
-Использовать вместе с заголовком "Content-Type" параметром "data":
+Обязательно использовать вместе с заголовком "Content-Type" параметром "data":
 
         <request type="POST_DATA" url="${provider.url}/login/UniappService" required="true">
             <header name="Content-Type" value="text/x-gwt-rpc; charset=utf-8"/>
