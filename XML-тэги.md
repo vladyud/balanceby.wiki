@@ -1,16 +1,23 @@
 ### Общие параметры для всех тэгов
 <table>
 <tr><th>Параметр</th><th>Описание</th></tr>
-<tr><td>required</td><td>Искать с заданной строки. Имеет более высокий приоритет, чем regex</td></tr>
-<tr><td>value</td><td>Искать до указанной строки. Работает только совместно со start</td></tr>
-<tr><td>var</td><td>Взять результат с заданным смещением</td></tr>
-<tr><td>property</td><td>Разделить входящую строку с помощью указанного разделителя</td></tr>
-<tr><td>encode</td><td>Заменить все найденные значения указанной строкой</td></tr>
-<tr><td>function</td><td>Регуляное выражение для поиска</td></tr>
-<tr><td>onError</td><td>Рузельтат - выбранная группа из регуляного выражения</td></tr>
-<tr><td>onSuccess</td><td>Записать результат в переменную</td></tr>
+<tr><td>required</td><td>Обязательный элемент. В случае невыполнения - onError (по умолчанию exception.parsing)</td></tr>
+<tr><td>value</td><td>Вместо строки из родительского элемента использовать заданное значение</td></tr>
+<tr><td>var</td><td>Записать результат в переменную</td></tr>
+<tr><td>property</td><td>Записать результат в property (постоянное значение)</td></tr>
+<tr><td>encode</td><td>Применить к результату заданное преобразование (toLowerCase, htmlRemove, escapedChars, base64, urlEncode, htmlDecode, md5)</td></tr>
+<tr><td>function</td><td>Применить к результату заданную функцию.</td></tr>
+<tr><td>onError</td><td>В случае ошибки - либо exception.XXX, либо callback.XXX</td></tr>
+<tr><td>onSuccess</td><td>В случае удачного завершения - либо exception.XXX, либо callback.XXX</td></tr>
 </table>
+### Пример
+    <var name="value" value="${result.2}" encode="toLowerCase"/>
 
+    <balance units="р" encode="htmlDecode"/>
+
+    <plan encode="htmlDecode"/>
+
+    <param name="md5psw" value="${account.password}" encode="md5"/>
 
 # \<request\>, \<header\>, \<param\>
 ### Описание
@@ -174,4 +181,3 @@
         <callback name="GET_VALUE">
             <search value="${function.time} " regex="(\d{4})\s" group="1" var="value"/>
         </callback>
-
