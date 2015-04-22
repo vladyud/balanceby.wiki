@@ -1,4 +1,4 @@
-### Общие параметры для всех тэгов
+### Общие параметры для всех элементов
 <table>
 <tr><th>Параметр</th><th>Описание</th></tr>
 <tr><td>required</td><td>Обязательный элемент. В случае невыполнения - onError (по умолчанию exception.parsing)</td></tr>
@@ -12,11 +12,11 @@
 </table>
 ### Пример
     <var name="value" value="${result.2}" encode="toLowerCase"/>
-
+###
     <balance units="р" encode="htmlDecode"/>
-
+###
     <plan encode="htmlDecode"/>
-
+###
     <param name="md5psw" value="${account.password}" encode="md5"/>
 
 # \<request\>, \<header\>, \<param\>
@@ -47,34 +47,32 @@
                 onError="exception.login" var="sessionHashKey">
         <cookie name="lk.rt.ru:sessionHashKey"/>
     </search>
-
+###
     <search regex="&lt;Card[\s\S]*?&lt;/Card&gt;">
         <foreach>
             ...
         </foreach>
     </search>
-
+###
     <search value="0,1,2,3,4,5,6,7,8,9,10,11" split="," function="index,${date.month}">
         <var name="month"/>
     </search>
-
+###
     <search start="К оплате" end="руб" regex="value&quot;&gt;(.*)\s" group="1" required="true">
         <balance units="р" name="К оплате"/>
     </search>
 
-# \<\>
+# \<plan\>
 ### Описание
-
-### Параметры
-
+Задать тарифный план. Отображается под именем аккаунта
 ### Пример
-        <callback name="GET_VALUE">
-            <search value="${function.time} " regex="(\d{4})\s" group="1" var="value"/>
-        </callback>
+    <plan/>
+###
+    <plan value="+${phone.country} ${phone.code} ${phone.number}"/>
 
-# \<\>
+# \<var\>
 ### Описание
-
+Создать переменную. Значение хранится только в текущей сессии. Видимость переменной не ограничивается текущим XML-элементом
 ### Параметры
 
 ### Пример
