@@ -19,6 +19,12 @@
 ###
     <param name="md5psw" value="${account.password}" encode="md5"/>
 
+# \<provider\>
+### Описание
+Головной элемент.
+
+Кроме всех тегов провайдера, содержит атрибуты *url* (будет доступен как ${provider.url}), *minAPI* и теги *preference* (для создания аккаунта) и *callback* (аналог процедур)
+
 # \<request\>, \<header\>, \<param\>
 ### Описание
 Выполнить HTTP-запрос.
